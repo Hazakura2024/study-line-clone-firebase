@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react'
 import SignOut from './SignOut'
-import { db } from '../firebase'
-import { collection, getDocs, limit, onSnapshot, orderBy, query } from 'firebase/firestore';
+import { auth, db } from '../firebase'
+import { collection, limit, onSnapshot, orderBy, query } from 'firebase/firestore';
+import SendMessage from './SendMessage';
 
 
 function Line() {
@@ -44,13 +45,22 @@ function Line() {
 
     return (
         <>
-            <div>Line</div>
+            {/* <div>Line</div> */}
             {console.log(messages)}
 
-
-
-
             <SignOut />
+
+            <div className='msgs'>
+                {messages.map(({id,text,photoURL,uid})=>(
+                    <div>
+                        <div key={id} className={`msg ${uid == auth.currentUser.uid ? "sent" : "received"}`}>
+                            <img src={photoURL} alt="" />
+                            <p>{text}</p>
+                        </div>
+                    </div>
+                ))}
+            </div>
+            <SendMessage />
         </>
     )
 }
